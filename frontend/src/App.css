@@ -1,0 +1,463 @@
+#app {
+    height: 100vh;
+    text-align: center;
+}
+
+/* Game Container Layout */
+.game-container {
+    display: flex;
+    height: 100vh;
+    padding: 20px;
+    gap: 30px;
+    box-sizing: border-box;
+}
+
+/* Left Side - Board Container */
+.board-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 400px;
+}
+
+.board-container h2 {
+    margin-bottom: 20px;
+    color: #333;
+    font-size: 24px;
+}
+
+/* Checkers Board */
+.checkers-board {
+    border: 3px solid #333;
+    display: inline-block;
+    background: #333;
+    padding: 3px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.board-row {
+    display: flex;
+}
+
+.square {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.square.white {
+    background-color: #f0d9b5;
+}
+
+.square.black {
+    background-color: #b58863;
+}
+
+.square:hover {
+    opacity: 0.8;
+    cursor: pointer;
+}
+
+/* Placement mode styling */
+.placement-mode .square:hover {
+    opacity: 0.9;
+    cursor: crosshair;
+}
+
+/* Highlighted squares (possible destinations) */
+.square.highlighted {
+    background-color: #90EE90 !important; /* Light green */
+    box-shadow: inset 0 0 0 3px #32CD32;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+
+
+/* Pulse animation for highlighted squares */
+@keyframes pulse {
+    0% {
+        box-shadow: inset 0 0 0 3px #32CD32;
+    }
+    50% {
+        box-shadow: inset 0 0 0 3px #228B22;
+    }
+    100% {
+        box-shadow: inset 0 0 0 3px #32CD32;
+    }
+}
+
+/* Square Index Styling */
+.square-index {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    font-size: 10px;
+    font-weight: bold;
+    color: rgba(255, 255, 255, 0.8);
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 2px;
+    padding: 1px 3px;
+    line-height: 1;
+    min-width: 12px;
+    text-align: center;
+}
+
+/* Checkers Pieces */
+.piece {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    border: 2px solid rgba(0, 0, 0, 0.2);
+    transition: all 0.2s ease;
+}
+
+.piece.wm {
+    background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+    color: #333;
+}
+
+.piece.bm {
+    background: linear-gradient(135deg, #333333 0%, #000000 100%);
+    color: #fff;
+}
+
+.piece.wk {
+    background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+    color: #333;
+    border: 3px solid #ffd700;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3), 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.piece.bk {
+    background: linear-gradient(135deg, #333333 0%, #000000 100%);
+    color: #fff;
+    border: 3px solid #ffd700;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3), 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.piece:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* Up and Down Animation */
+@keyframes bounce {
+    0% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+.piece.bouncing {
+    animation: bounce 1.5s ease-in-out infinite;
+    cursor: pointer;
+}
+
+
+/* Right Side - Controls Container */
+.controls-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 300px;
+    max-width: 400px;
+}
+
+.controls-container h2 {
+    margin-bottom: 10px;
+    color: #333;
+    font-size: 24px;
+}
+
+.controls-container h3 {
+    margin-bottom: 10px;
+    color: #555;
+    font-size: 18px;
+}
+
+/* Status Section */
+.status-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.status-display {
+    flex: 1;
+    min-height: 200px;
+    padding: 15px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.4;
+    resize: none;
+    white-space: pre-wrap;
+    overflow-y: auto;
+}
+
+.status-display:focus {
+    outline: none;
+    border-color: #007bff;
+}
+
+/* Game Section */
+.game-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Input Section */
+.input-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-box {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.position-input {
+    padding: 15px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    background-color: white;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    resize: vertical;
+    min-height: 120px;
+}
+
+.position-input:focus {
+    outline: none;
+    border-color: #007bff;
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.action-buttons .btn {
+    width: 100%;
+    margin-bottom: 5px;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    min-width: 100px;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn:not(.clear-btn) {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.btn:not(.clear-btn):hover {
+    background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+}
+
+.clear-btn {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+}
+
+.clear-btn:hover {
+    background: linear-gradient(135deg, #e085e7 0%, #e54b5f 100%);
+}
+
+.rollback-btn {
+    background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+    color: white;
+}
+
+.rollback-btn:hover {
+    background: linear-gradient(135deg, #f57c00 0%, #ef6c00 100%);
+}
+
+.rollback-btn:disabled {
+    background: linear-gradient(135deg, #ccc 0%, #bbb 100%);
+    color: #666;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.restart-btn {
+    background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+    color: white;
+}
+
+.restart-btn:hover {
+    background: linear-gradient(135deg, #45a049 0%, #3d8b40 100%);
+}
+
+.restart-btn:disabled {
+    background: linear-gradient(135deg, #ccc 0%, #bbb 100%);
+    color: #666;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.start-btn {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    color: white;
+    font-size: 16px;
+    padding: 15px 30px;
+}
+
+.start-btn:hover {
+    background: linear-gradient(135deg, #218838 0%, #1ea085 100%);
+}
+
+.check-btn {
+    background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+    color: white;
+}
+
+.check-btn:hover {
+    background: linear-gradient(135deg, #138496 0%, #117a8b 100%);
+}
+
+.ready-btn {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    color: white;
+    font-size: 16px;
+    padding: 15px 30px;
+}
+
+.ready-btn:hover {
+    background: linear-gradient(135deg, #218838 0%, #1ea085 100%);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .game-container {
+        flex-direction: column;
+        padding: 10px;
+        gap: 20px;
+}
+
+    .board-container,
+    .controls-container {
+        min-width: auto;
+        max-width: none;
+    }
+    
+    .square {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .button-group {
+        flex-direction: column;
+    }
+    
+    .btn {
+        width: 100%;
+    }
+}
+
+/* Keep some original styles for compatibility */
+.result {
+    height: 20px;
+    line-height: 20px;
+    margin: 1.5rem auto;
+}
+
+.input-box .input {
+    border: none;
+    border-radius: 3px;
+    outline: none;
+    height: 30px;
+    line-height: 30px;
+    padding: 0 10px;
+    background-color: rgba(240, 240, 240, 1);
+    -webkit-font-smoothing: antialiased;
+}
+
+.input-box .input:hover {
+    border: none;
+    background-color: rgba(255, 255, 255, 1);
+}
+
+.input-box .input:focus {
+    border: none;
+    background-color: rgba(255, 255, 255, 1);
+}
+
+.predefined-problems-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.predefined-problems-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+.predefined-problems-select {
+    padding: 8px 12px;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.predefined-problems-select:hover {
+    border-color: #007bff;
+}
+
+.predefined-problems-select:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
